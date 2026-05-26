@@ -1,11 +1,8 @@
 package encode
 
 import (
-	"bytes"
 	"encoding/binary"
 	"reflect"
-
-	"github.com/openacid/errors"
 )
 
 // defaultEndian is default endian
@@ -33,76 +30,43 @@ type TypeEncoder struct {
 // The value "zero" defines what type this Encoder can deal with and must be a
 // fixed size type.
 func NewTypeEncoder(zero interface{}) (*TypeEncoder, error) {
-	return NewTypeEncoderEndian(zero, nil)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // NewTypeEncoderEndian creates a *TypeEncoder with a specified byte order.
 //
 // "endian" could be binary.LittleEndian or binary.BigEndian.
 func NewTypeEncoderEndian(zero interface{}, endian binary.ByteOrder) (*TypeEncoder, error) {
-	if endian == nil {
-		endian = defaultEndian
-	}
-	m := &TypeEncoder{
-		Endian: endian,
-		Type:   reflect.Indirect(reflect.ValueOf(zero)).Type(),
-		Size:   binary.Size(zero),
-	}
-
-	if m.Size == -1 {
-		return nil, errors.Wrapf(ErrNotFixedSize, "type: %v", reflect.TypeOf(zero))
-	}
-	if m.Type.Kind() == reflect.Slice {
-		return nil, errors.Wrapf(ErrNotFixedSize, "slice size is not fixed")
-	}
-
-	return m, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // NewTypeEncoderEndianByType creates a *TypeEncoder for specified type and with a specified byte order.
 //
 // "endian" could be binary.LittleEndian or binary.BigEndian.
 func NewTypeEncoderEndianByType(t reflect.Type, endian binary.ByteOrder) (*TypeEncoder, error) {
-	v := reflect.New(t)
-	return NewTypeEncoderEndian(v.Interface(), endian)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Encode converts a m.Type value to byte slice.
 // If a different type value from the one used with NewTypeEncoder passed in,
 // it panics.
-func (m *TypeEncoder) Encode(d interface{}) []byte {
-	if reflect.Indirect(reflect.ValueOf(d)).Type() != m.Type {
-		panic("different type from TypeEncoder.Type")
-	}
+func (m *TypeEncoder) Encode(d interface{}) []byte { _ = "STUB: not implemented"; return nil }
 
-	b := bytes.NewBuffer(make([]byte, 0, m.Size))
-	err := binary.Write(b, m.Endian, d)
-	if err != nil {
-		// there should not be any error if type is fixed size
-		panic(err)
-	}
-	return b.Bytes()
-}
+// there should not be any error if type is fixed size
 
 // Decode converts byte slice to a pointer to Type value.
 // It returns number bytes consumed and an Type value in interface{}.
-func (m *TypeEncoder) Decode(b []byte) (int, interface{}) {
-
-	b = b[0:m.Size]
-	v := reflect.New(m.Type)
-	err := binary.Read(bytes.NewBuffer(b), m.Endian, v.Interface())
-	if err != nil {
-		panic(err)
-	}
-	return m.Size, reflect.Indirect(v).Interface()
-}
+func (m *TypeEncoder) Decode(b []byte) (int, interface{}) { _ = "STUB: not implemented"; return 0, nil }
 
 // GetSize returns m.Size.
 func (m *TypeEncoder) GetSize(d interface{}) int {
-	return m.Size
+	_ = "STUB: not implemented"
+
+	// GetEncodedSize returns m.Size.
+	return 0
 }
 
-// GetEncodedSize returns m.Size.
-func (m *TypeEncoder) GetEncodedSize(b []byte) int {
-	return m.Size
-}
+func (m *TypeEncoder) GetEncodedSize(b []byte) int { _ = "STUB: not implemented"; return 0 }

@@ -12,7 +12,6 @@
 package index
 
 import (
-	"github.com/openacid/slim/encode"
 	"github.com/openacid/slim/trie"
 )
 
@@ -49,45 +48,17 @@ type SlimIndex struct {
 //
 // The keys in `index` must be in ascending order.
 func NewSlimIndex(index []OffsetIndexItem, dr DataReader) (*SlimIndex, error) {
-
-	l := len(index)
-	keys := make([]string, 0, l)
-	offsets := make([]int64, 0, l)
-	for i := 0; i < l; i++ {
-		keys = append(keys, index[i].Key)
-		offsets = append(offsets, index[i].Offset)
-	}
-
-	st, err := trie.NewSlimTrie(encode.I64{}, keys, offsets)
-	if err != nil {
-		return nil, err
-	}
-
-	return &SlimIndex{*st, dr}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Get returns the value of `key` which is found by `SlimIndex.DataReader`, and
 // a bool value indicating if the `key` is found or not.
-func (si *SlimIndex) Get(key string) (string, bool) {
-	o, found := si.SlimTrie.Get(key)
-	if !found {
-		return "", false
-	}
-
-	offset := o.(int64)
-
-	return si.DataReader.Read(offset, key)
-}
+func (si *SlimIndex) Get(key string) (string, bool) { _ = "STUB: not implemented"; return "", false }
 
 // RangeGet returns the value of `key` that is contained in a range,
 // and a bool value indicating if the `key` is found or not.
 func (si *SlimIndex) RangeGet(key string) (string, bool) {
-	o, found := si.SlimTrie.RangeGet(key)
-	if !found {
-		return "", false
-	}
-
-	offset := o.(int64)
-
-	return si.DataReader.Read(offset, key)
+	_ = "STUB: not implemented"
+	return "", false
 }

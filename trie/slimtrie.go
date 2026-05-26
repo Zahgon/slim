@@ -25,12 +25,6 @@
 package trie
 
 import (
-	"fmt"
-	"reflect"
-
-	"github.com/openacid/must"
-
-	"github.com/openacid/low/bitmap"
 	"github.com/openacid/slim/encode"
 )
 
@@ -140,45 +134,17 @@ type Opt struct {
 	Complete *bool
 }
 
-func Bool(v bool) *bool {
-	return &v
-}
+func Bool(v bool) *bool { _ = "STUB: not implemented"; return nil }
 
-func normalizeOpt(o *Opt) *Opt {
-	if o.DedupValue == nil {
-		o.DedupValue = Bool(true)
-	}
-	if o.InnerPrefix == nil {
-		o.InnerPrefix = Bool(false)
-	}
-	if o.LeafPrefix == nil {
-		o.LeafPrefix = Bool(false)
-	}
-	if o.Complete != nil && *o.Complete == true {
-		o.InnerPrefix = Bool(true)
-		o.LeafPrefix = Bool(true)
-	}
-	return o
-}
+func normalizeOpt(o *Opt) *Opt { _ = "STUB: not implemented"; return nil }
 
-func (ns *Slim) GetVersion() string {
-	return slimtrieVersion
-}
+func (ns *Slim) GetVersion() string { _ = "STUB: not implemented"; return "" }
 
-func (st *SlimTrie) GetVersion() string {
-	return slimtrieVersion
-}
+func (st *SlimTrie) GetVersion() string { _ = "STUB: not implemented"; return "" }
 
-func (st *SlimTrie) compatibleVersions() []string {
-	return []string{
-		"==1.0.0", // before 0.5.8 it is "1.0.0" for historical reason.
-		"==0.5.8",
-		"==0.5.9",
-		"==0.5.10",
-		"==0.5.11",
-		"==" + slimtrieVersion,
-	}
-}
+func (st *SlimTrie) compatibleVersions() []string { _ = "STUB: not implemented"; return nil }
+
+// before 0.5.8 it is "1.0.0" for historical reason.
 
 // NewSlimTrie create an SlimTrie.
 // Argument e implements a encode.Encoder to convert user data to serialized
@@ -191,61 +157,17 @@ func (st *SlimTrie) compatibleVersions() []string {
 //
 // Since 0.2.0
 func NewSlimTrie(e encode.Encoder, keys []string, values interface{}, opts ...Opt) (*SlimTrie, error) {
-
-	opt := Opt{}
-
-	if len(opts) > 0 {
-		opt = opts[0]
-	}
-
-	normalizeOpt(&opt)
-
-	n := len(keys)
-	must.Be.OK(func() {
-		rvals := reflect.ValueOf(values)
-
-		// Not filter mode:
-		if values != nil {
-			must.Be.Equal(reflect.Slice, rvals.Kind(),
-				"values must be slice")
-
-			must.Be.Equal(n, rvals.Len(),
-				"len(keys) must equal len(values)")
-		}
-	})
-
-	vals := encodeValues(n, values, e)
-
-	ns, err := newSlim(keys, vals, &opt)
-	if err != nil {
-		return nil, err
-	}
-
-	st := &SlimTrie{
-		inner:   ns,
-		encoder: e,
-	}
-	st.init()
-	return st, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// Not filter mode:
 
 // func (st *SlimTrie) GetStat() map[string]float64 {
 //     return st.inner.Stat
 // }
 
-func (st *SlimTrie) content() []string {
-	rst := make([]string, 0)
-	ns := st.inner
-	rst = append(rst, fmt.Sprintf(`InnerBM: %+v`, bitmap.ToArray(ns.NodeTypeBM.Words)))
-	rst = append(rst, fmt.Sprintf(`StepBM: %+v`, bitmap.ToArray(ns.InnerPrefixes.PresenceBM.Words)))
-	if ns.InnerPrefixes.PositionBM != nil {
-		rst = append(rst, fmt.Sprintf(`PrefixStarts: %+v`, bitmap.ToArray(ns.InnerPrefixes.PositionBM.Words)))
-	} else {
-		rst = append(rst, fmt.Sprintf(`Steps: %+v`, ns.InnerPrefixes.Bytes))
-	}
-
-	return rst
-}
+func (st *SlimTrie) content() []string { _ = "STUB: not implemented"; return nil }
 
 func (st *SlimTrie) init() {
 	st.initVars()

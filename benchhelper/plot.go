@@ -1,13 +1,5 @@
 package benchhelper
 
-import (
-	"bytes"
-	"fmt"
-	"io"
-	"io/ioutil"
-	"os/exec"
-)
-
 var Fformat = struct {
 	JPGHistogramTiny  string
 	JPGHistogramSmall string
@@ -143,42 +135,6 @@ title columnheader
 }
 
 // Plot a image by gnuplot script "script" and output it to "fn".
-func Fplot(fn, script string) {
-	gp := exec.Command("gnuplot")
-	stdin, err := gp.StdinPipe()
-	if err != nil {
-		panic(err)
-	}
+func Fplot(fn, script string) { _ = "STUB: not implemented"; return }
 
-	var stdout bytes.Buffer
-	gp.Stdout = &stdout
-
-	var stderr bytes.Buffer
-	gp.Stderr = &stderr
-
-	err = gp.Start()
-	if err != nil {
-		panic(err)
-	}
-
-	_, err = io.WriteString(stdin, script)
-	if err != nil {
-		panic(err)
-	}
-	err = stdin.Close()
-	if err != nil {
-		panic(err)
-	}
-
-	err = gp.Wait()
-	if err != nil {
-		// fmt.Println(stdout.String())
-		fmt.Println(stderr.String())
-		panic(err)
-	}
-
-	err = ioutil.WriteFile(fn, stdout.Bytes(), 0777)
-	if err != nil {
-		panic(err)
-	}
-}
+// fmt.Println(stdout.String())

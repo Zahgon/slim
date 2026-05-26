@@ -1,14 +1,5 @@
 package trie
 
-import (
-	"fmt"
-	"sort"
-
-	"github.com/openacid/low/bitmap"
-	"github.com/openacid/low/bmtree"
-	"github.com/openacid/low/tree"
-)
-
 // String implements proto.Message and output human readable multiline
 // representation.
 //
@@ -31,40 +22,10 @@ import (
 //
 // Since 0.4.3
 func (st *SlimTrie) String() string {
+	_ = "STUB: not implemented"
 
 	// empty SlimTrie
-	if st.inner.NodeTypeBM == nil {
-		return ""
-	}
-
-	s := &slimTrieStringly{
-		st:     st,
-		inners: bitmap.ToArray(st.inner.NodeTypeBM.Words),
-		labels: make(map[int32]map[string]int32),
-	}
-
-	ch := st.inner
-	n := &querySession{}
-	emp := querySession{}
-
-	for _, nid := range s.inners {
-		*n = emp
-
-		s.labels[nid] = make(map[string]int32)
-
-		st.getNode(nid, n)
-
-		paths := st.getLabels(n)
-
-		leftChildId, _ := bitmap.Rank128(ch.Inners.Words, ch.Inners.RankIndex, n.from)
-
-		for i, l := range paths {
-			lstr := bmtree.PathStr(l)
-			s.labels[nid][lstr] = leftChildId + 1 + int32(i)
-		}
-	}
-
-	return tree.String(s)
+	return ""
 }
 
 // slimTrieStringly is a wrapper that implements tree.Tree .
@@ -82,85 +43,44 @@ type slimTrieStringly struct {
 //
 // Since 0.5.1
 func (s *slimTrieStringly) Child(node, branch interface{}) interface{} {
-
-	n := stNodeID(node)
-	b := branch.(string)
-	return s.labels[n][b]
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Labels implements tree.Tree
 //
 // Since 0.5.1
 func (s *slimTrieStringly) Labels(node interface{}) []interface{} {
-
-	n := stNodeID(node)
-
-	rst := make([]string, 0, n)
-	labels := s.labels[n]
-	for l := range labels {
-		rst = append(rst, l)
-	}
-	sort.Strings(rst)
-
-	r := []interface{}{}
-	for _, x := range rst {
-		r = append(r, x)
-	}
-	return r
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // NodeID implements tree.Tree
 //
 // Since 0.5.1
-func (s *slimTrieStringly) NodeID(node interface{}) string {
-	return fmt.Sprintf("%03d", stNodeID(node))
-}
+func (s *slimTrieStringly) NodeID(node interface{}) string { _ = "STUB: not implemented"; return "" }
 
 // LabelInfo implements tree.Tree
 //
 // Since 0.5.1
 func (s *slimTrieStringly) LabelInfo(label interface{}) string {
-	return label.(string)
-}
-
-// NodeInfo implements tree.Tree
-//
-// Since 0.5.1
-func (s *slimTrieStringly) NodeInfo(node interface{}) string {
-	nid := stNodeID(node)
-	n := &querySession{}
-	emp := querySession{}
-
-	if bitmap.Get(s.st.inner.NodeTypeBM.Words, nid) != 0 {
-
-		*n = emp
-
-		s.st.getNode(nid, n)
-		step := n.innerPrefixLen
-		if step > 0 {
-			return fmt.Sprintf("+%d", step)
-		}
-	}
+	_ = "STUB: not implemented"
 	return ""
+
+	// NodeInfo implements tree.Tree
+	//
+	// Since 0.5.1
 }
+
+func (s *slimTrieStringly) NodeInfo(node interface{}) string { _ = "STUB: not implemented"; return "" }
 
 // LeafVal implements tree.Tree
 //
 // Since 0.5.1
 func (s *slimTrieStringly) LeafVal(node interface{}) (interface{}, bool) {
-	leafI, nodeType := s.st.getLeafIndex(stNodeID(node))
-	if nodeType == 1 {
-		return nil, false
-	}
-
-	v := s.st.getIthLeaf(leafI)
-	return v, true
+	_ = "STUB: not implemented"
+	return nil, false
 }
 
 // stNodeID convert a interface to SlimTrie node id.
-func stNodeID(node interface{}) int32 {
-	if node == nil {
-		node = int32(0)
-	}
-	return node.(int32)
-}
+func stNodeID(node interface{}) int32 { _ = "STUB: not implemented"; return 0 }

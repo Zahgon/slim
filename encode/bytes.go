@@ -8,22 +8,21 @@ type Bytes struct {
 
 // Encode converts byte slice to byte slice.
 func (c Bytes) Encode(d interface{}) []byte {
-	return d.([]byte)
+	_ = "STUB: not implemented"
+
+	// Decode copies fixed length slice out of source byte slice.
+	// The returned bytes are NOT copied.
+	return nil
 }
 
-// Decode copies fixed length slice out of source byte slice.
-// The returned bytes are NOT copied.
-func (c Bytes) Decode(b []byte) (int, interface{}) {
-	s := b[:c.Size]
-	return c.Size, s
-}
+func (c Bytes) Decode(b []byte) (int, interface{}) { _ = "STUB: not implemented"; return 0, nil }
 
 // GetSize returns the length: c.Size.
 func (c Bytes) GetSize(d interface{}) int {
-	return c.Size
+	_ = "STUB: not implemented"
+
+	// GetEncodedSize returns c.Size
+	return 0
 }
 
-// GetEncodedSize returns c.Size
-func (c Bytes) GetEncodedSize(b []byte) int {
-	return c.Size
-}
+func (c Bytes) GetEncodedSize(b []byte) int { _ = "STUB: not implemented"; return 0 }

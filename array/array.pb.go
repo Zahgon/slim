@@ -3,9 +3,13 @@
 
 package array
 
-import proto "github.com/golang/protobuf/proto"
-import fmt "fmt"
-import math "math"
+import (
+	fmt "fmt"
+
+	proto "github.com/golang/protobuf/proto"
+
+	math "math"
+)
 
 // Reference imports to suppress errors if they are not otherwise used.
 var _ = proto.Marshal
@@ -44,78 +48,39 @@ type Array32 struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Array32) Reset()         { *m = Array32{} }
-func (m *Array32) String() string { return proto.CompactTextString(m) }
-func (*Array32) ProtoMessage()    {}
-func (*Array32) Descriptor() ([]byte, []int) {
-	return fileDescriptor_array_a888684a17223a9c, []int{0}
-}
-func (m *Array32) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Array32.Unmarshal(m, b)
-}
+func (m *Array32) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Array32) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Array32) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Array32) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Array32) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Array32) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Array32.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Array32) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Array32.Merge(dst, src)
-}
-func (m *Array32) XXX_Size() int {
-	return xxx_messageInfo_Array32.Size(m)
-}
-func (m *Array32) XXX_DiscardUnknown() {
-	xxx_messageInfo_Array32.DiscardUnknown(m)
-}
+
+func (dst *Array32) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Array32) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Array32) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Array32 proto.InternalMessageInfo
 
-func (m *Array32) GetCnt() int32 {
-	if m != nil {
-		return m.Cnt
-	}
-	return 0
-}
+func (m *Array32) GetCnt() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Array32) GetBitmaps() []uint64 {
-	if m != nil {
-		return m.Bitmaps
-	}
-	return nil
-}
+func (m *Array32) GetBitmaps() []uint64 { _ = "STUB: not implemented"; return nil }
 
-func (m *Array32) GetOffsets() []int32 {
-	if m != nil {
-		return m.Offsets
-	}
-	return nil
-}
+func (m *Array32) GetOffsets() []int32 { _ = "STUB: not implemented"; return nil }
 
-func (m *Array32) GetElts() []byte {
-	if m != nil {
-		return m.Elts
-	}
-	return nil
-}
+func (m *Array32) GetElts() []byte { _ = "STUB: not implemented"; return nil }
 
-func (m *Array32) GetFlags() uint32 {
-	if m != nil {
-		return m.Flags
-	}
-	return 0
-}
+func (m *Array32) GetFlags() uint32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Array32) GetEltWidth() int32 {
-	if m != nil {
-		return m.EltWidth
-	}
-	return 0
-}
+func (m *Array32) GetEltWidth() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Array32) GetBMElts() *Bits {
-	if m != nil {
-		return m.BMElts
-	}
-	return nil
-}
+func (m *Array32) GetBMElts() *Bits { _ = "STUB: not implemented"; return nil }
 
 func init() {
 	proto.RegisterType((*Array32)(nil), "Array32")

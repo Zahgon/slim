@@ -25,29 +25,6 @@ type Stat struct {
 //	}
 //
 // Since 0.5.12
-func (st *SlimTrie) Stat() *Stat {
+func (st *SlimTrie) Stat() *Stat { _ = "STUB: not implemented"; return nil }
 
-	ns := st.inner
-
-	rst := &Stat{}
-
-	// The 0-th level is a trivial level with {0, 0, 0}
-	level_cnt := len(st.levels)
-	rst.LevelCnt = int32(level_cnt)
-	for i := 0; i < level_cnt; i++ {
-		l := st.levels[i]
-		rst.Levels = append(rst.Levels, struct{ Total, Inner, Leaf int32 }{
-			l.total, l.inner, l.leaf,
-		})
-	}
-
-	if ns.NodeTypeBM == nil {
-		rst.KeyCnt = 0
-	} else {
-		rst.KeyCnt = st.levels[level_cnt-1].leaf
-	}
-
-	rst.NodeCnt = st.levels[level_cnt-1].total
-
-	return rst
-}
+// The 0-th level is a trivial level with {0, 0, 0}

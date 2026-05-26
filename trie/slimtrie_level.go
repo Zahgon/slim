@@ -1,11 +1,5 @@
 package trie
 
-import (
-	"fmt"
-
-	"github.com/openacid/low/bitmap"
-)
-
 // levelInfo records node count upto every level(inclusive).
 // Slim has a slice []levelInfo to track node counts.
 // These nodes count info helps to speed up in finding out the original position
@@ -75,77 +69,20 @@ type innerCache struct {
 //	<i>: <total> = <inner> + <leaf>  <total'> = <inner'> + <leaf'>
 //
 // Since 0.5.12
-func levelsStr(l []levelInfo) []string {
-	lineFmt := "%2d: %8d =%8d + %-8d  %8d =%8d + %-8d"
-
-	rst := make([]string, 0, len(l))
-	rst = append(rst, " 0:    total =   inner + leaf         total'=  inner' + leaf'")
-
-	for i := 1; i < len(l); i++ {
-		ll := l[i]
-		prev := l[i-1]
-		rst = append(rst, fmt.Sprintf(lineFmt,
-			i,
-			ll.total,
-			ll.inner,
-			ll.leaf,
-			ll.total-prev.total,
-			ll.inner-prev.inner,
-			ll.leaf-prev.leaf,
-		))
-	}
-
-	return rst
-}
+func levelsStr(l []levelInfo) []string { _ = "STUB: not implemented"; return nil }
 
 // initLevels builds the levelInfo slice.
 //
 // Since 0.5.12
-func (st *SlimTrie) initLevels() {
-	ns := st.inner
+func (st *SlimTrie) initLevels() { _ = "STUB: not implemented"; return }
 
-	if ns.NodeTypeBM == nil {
-		st.levels = []levelInfo{{0, 0, 0, nil}}
-		return
-	}
+// single leaf slim
 
-	st.levels = make([]levelInfo, 0)
+// From root node, walks to the first node at next level, until there is no
+// inner node at next level.
 
-	totalInner, b := bitmap.Rank64(ns.NodeTypeBM.Words, ns.NodeTypeBM.RankIndex, int32(len(ns.NodeTypeBM.Words)*64-1))
-	totalInner += b
+// currId is the first node id at current level
 
-	// single leaf slim
-	total := int32(1)
-	if totalInner > 0 {
-		var b int32
-		total, b = bitmap.Rank128(ns.Inners.Words, ns.Inners.RankIndex, int32(len(ns.Inners.Words)*64-1))
-		total += b + 1
-	}
+// update prev level
 
-	// From root node, walks to the first node at next level, until there is no
-	// inner node at next level.
-
-	currId := int32(0)
-
-	qr := &querySession{}
-	for {
-		// currId is the first node id at current level
-
-		nextInnerIdx, _ := bitmap.Rank64(ns.NodeTypeBM.Words, ns.NodeTypeBM.RankIndex, currId)
-
-		// update prev level
-		st.levels = append(st.levels, levelInfo{total: currId, inner: nextInnerIdx, leaf: currId - nextInnerIdx})
-
-		if nextInnerIdx == totalInner {
-			// no more inner node at this level, this is the bottom level
-			break
-		}
-
-		st.getIthInnerFrom(nextInnerIdx, qr)
-
-		leftMostChild, _ := bitmap.Rank128(ns.Inners.Words, ns.Inners.RankIndex, qr.from)
-		currId = leftMostChild + 1
-	}
-
-	st.levels = append(st.levels, levelInfo{total: total, inner: totalInner, leaf: total - totalInner})
-}
+// no more inner node at this level, this is the bottom level

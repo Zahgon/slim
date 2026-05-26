@@ -3,9 +3,13 @@
 
 package array
 
-import proto "github.com/golang/protobuf/proto"
-import fmt "fmt"
-import math "math"
+import (
+	fmt "fmt"
+
+	proto "github.com/golang/protobuf/proto"
+
+	math "math"
+)
 
 // Reference imports to suppress errors if they are not otherwise used.
 var _ = proto.Marshal
@@ -39,57 +43,33 @@ type Bits struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Bits) Reset()         { *m = Bits{} }
-func (m *Bits) String() string { return proto.CompactTextString(m) }
-func (*Bits) ProtoMessage()    {}
-func (*Bits) Descriptor() ([]byte, []int) {
-	return fileDescriptor_bitmap_543ed9b76e11bcdb, []int{0}
-}
-func (m *Bits) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Bits.Unmarshal(m, b)
-}
+func (m *Bits) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Bits) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Bits) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Bits) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Bits) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Bits) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Bits.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Bits) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Bits.Merge(dst, src)
-}
-func (m *Bits) XXX_Size() int {
-	return xxx_messageInfo_Bits.Size(m)
-}
-func (m *Bits) XXX_DiscardUnknown() {
-	xxx_messageInfo_Bits.DiscardUnknown(m)
-}
+
+func (dst *Bits) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Bits) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Bits) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Bits proto.InternalMessageInfo
 
-func (m *Bits) GetFlags() uint32 {
-	if m != nil {
-		return m.Flags
-	}
-	return 0
-}
+func (m *Bits) GetFlags() uint32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Bits) GetN() int32 {
-	if m != nil {
-		return m.N
-	}
-	return 0
-}
+func (m *Bits) GetN() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Bits) GetWords() []uint64 {
-	if m != nil {
-		return m.Words
-	}
-	return nil
-}
+func (m *Bits) GetWords() []uint64 { _ = "STUB: not implemented"; return nil }
 
-func (m *Bits) GetRankIndex() []int32 {
-	if m != nil {
-		return m.RankIndex
-	}
-	return nil
-}
+func (m *Bits) GetRankIndex() []int32 { _ = "STUB: not implemented"; return nil }
 
 func init() {
 	proto.RegisterType((*Bits)(nil), "Bits")

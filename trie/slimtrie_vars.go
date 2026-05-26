@@ -1,7 +1,5 @@
 package trie
 
-import "github.com/openacid/low/bitmap"
-
 // slimVars stores several internally used variables by slim, to speed up calculation
 // during querying.
 //
@@ -45,13 +43,4 @@ type slimVars struct {
 // initVars initialize internal st.vars
 //
 // Since 0.5.12
-func (st *SlimTrie) initVars() {
-
-	ns := st.inner
-
-	st.vars = &slimVars{
-		BigInnerOffset:  (bigInnerSize - innerSize) * ns.BigInnerCnt,
-		ShortMinusInner: ns.ShortSize - innerSize,
-		ShortMask:       bitmap.Mask[ns.ShortSize],
-	}
-}
+func (st *SlimTrie) initVars() { _ = "STUB: not implemented"; return }

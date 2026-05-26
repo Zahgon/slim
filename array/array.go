@@ -49,12 +49,6 @@
 // An array of specific type such as "U32" does not requires additional alloc.
 package array
 
-import (
-	"reflect"
-
-	"github.com/openacid/slim/encode"
-)
-
 // Array is a space efficient array of fixed-size element.
 //
 // A fixed size type could be:
@@ -91,16 +85,7 @@ const (
 // If v is a pointer, the value type it points to is used.
 //
 // Since 0.2.0
-func NewEmpty(v interface{}) (*Array, error) {
-	m, err := encode.NewTypeEncoder(v)
-	if err != nil {
-		return nil, err
-	}
-
-	a := &Array{}
-	a.EltEncoder = m
-	return a, nil
-}
+func NewEmpty(v interface{}) (*Array, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // New creates an array from specified indexes and elts.
 // The length of indexes and the length of elts must be the same.
@@ -108,12 +93,8 @@ func NewEmpty(v interface{}) (*Array, error) {
 //
 // Since 0.2.0
 func New(indexes []int32, elts interface{}) (*Array, error) {
-	a := &Array{}
-	err := a.Init(indexes, elts)
-	if err != nil {
-		return nil, err
-	}
-	return a, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Init initializes an Array.
@@ -124,22 +105,8 @@ func New(indexes []int32, elts interface{}) (*Array, error) {
 //
 // Since 0.2.0
 func (a *Array) Init(indexes []int32, elts interface{}) error {
-	err := a.Base.Init(indexes, elts)
-	if err != nil {
-		return err
-	}
-
-	// Only when inited with some elements, we init the Encoder
-	if a.Cnt > 0 && a.EltEncoder == nil {
-
-		v := reflect.ValueOf(elts).Index(0)
-		encoder, err := encode.NewTypeEncoderEndian(v.Interface(), endian)
-		if err != nil {
-			return err
-		}
-
-		a.EltEncoder = encoder
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
+
+// Only when inited with some elements, we init the Encoder

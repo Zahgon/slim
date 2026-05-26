@@ -3,9 +3,13 @@
 
 package trie
 
-import proto "github.com/golang/protobuf/proto"
-import fmt "fmt"
-import math "math"
+import (
+	fmt "fmt"
+
+	proto "github.com/golang/protobuf/proto"
+
+	math "math"
+)
 
 // Reference imports to suppress errors if they are not otherwise used.
 var _ = proto.Marshal
@@ -39,50 +43,31 @@ type Bitmap struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Bitmap) Reset()         { *m = Bitmap{} }
-func (m *Bitmap) String() string { return proto.CompactTextString(m) }
-func (*Bitmap) ProtoMessage()    {}
-func (*Bitmap) Descriptor() ([]byte, []int) {
-	return fileDescriptor_slim_a15a3a1219580880, []int{0}
-}
-func (m *Bitmap) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Bitmap.Unmarshal(m, b)
-}
+func (m *Bitmap) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Bitmap) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Bitmap) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Bitmap) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Bitmap) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Bitmap) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Bitmap.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Bitmap) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Bitmap.Merge(dst, src)
-}
-func (m *Bitmap) XXX_Size() int {
-	return xxx_messageInfo_Bitmap.Size(m)
-}
-func (m *Bitmap) XXX_DiscardUnknown() {
-	xxx_messageInfo_Bitmap.DiscardUnknown(m)
-}
+
+func (dst *Bitmap) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Bitmap) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Bitmap) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Bitmap proto.InternalMessageInfo
 
-func (m *Bitmap) GetWords() []uint64 {
-	if m != nil {
-		return m.Words
-	}
-	return nil
-}
+func (m *Bitmap) GetWords() []uint64 { _ = "STUB: not implemented"; return nil }
 
-func (m *Bitmap) GetRankIndex() []int32 {
-	if m != nil {
-		return m.RankIndex
-	}
-	return nil
-}
+func (m *Bitmap) GetRankIndex() []int32 { _ = "STUB: not implemented"; return nil }
 
-func (m *Bitmap) GetSelectIndex() []int32 {
-	if m != nil {
-		return m.SelectIndex
-	}
-	return nil
-}
+func (m *Bitmap) GetSelectIndex() []int32 { _ = "STUB: not implemented"; return nil }
 
 // VLenArray stores var-length []byte elts.
 //
@@ -117,71 +102,37 @@ type VLenArray struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *VLenArray) Reset()         { *m = VLenArray{} }
-func (m *VLenArray) String() string { return proto.CompactTextString(m) }
-func (*VLenArray) ProtoMessage()    {}
-func (*VLenArray) Descriptor() ([]byte, []int) {
-	return fileDescriptor_slim_a15a3a1219580880, []int{1}
-}
-func (m *VLenArray) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_VLenArray.Unmarshal(m, b)
-}
+func (m *VLenArray) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *VLenArray) String() string            { _ = "STUB: not implemented"; return "" }
+func (*VLenArray) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*VLenArray) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *VLenArray) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *VLenArray) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_VLenArray.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *VLenArray) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_VLenArray.Merge(dst, src)
-}
-func (m *VLenArray) XXX_Size() int {
-	return xxx_messageInfo_VLenArray.Size(m)
-}
-func (m *VLenArray) XXX_DiscardUnknown() {
-	xxx_messageInfo_VLenArray.DiscardUnknown(m)
-}
+
+func (dst *VLenArray) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *VLenArray) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *VLenArray) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_VLenArray proto.InternalMessageInfo
 
-func (m *VLenArray) GetN() int32 {
-	if m != nil {
-		return m.N
-	}
-	return 0
-}
+func (m *VLenArray) GetN() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *VLenArray) GetEltCnt() int32 {
-	if m != nil {
-		return m.EltCnt
-	}
-	return 0
-}
+func (m *VLenArray) GetEltCnt() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *VLenArray) GetPresenceBM() *Bitmap {
-	if m != nil {
-		return m.PresenceBM
-	}
-	return nil
-}
+func (m *VLenArray) GetPresenceBM() *Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (m *VLenArray) GetPositionBM() *Bitmap {
-	if m != nil {
-		return m.PositionBM
-	}
-	return nil
-}
+func (m *VLenArray) GetPositionBM() *Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (m *VLenArray) GetFixedSize() int32 {
-	if m != nil {
-		return m.FixedSize
-	}
-	return 0
-}
+func (m *VLenArray) GetFixedSize() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *VLenArray) GetBytes() []byte {
-	if m != nil {
-		return m.Bytes
-	}
-	return nil
-}
+func (m *VLenArray) GetBytes() []byte { _ = "STUB: not implemented"; return nil }
 
 // Slim is the internal structure of slim trie and other slim data structure.
 // It is NOT a public type and do not rely on it.
@@ -260,92 +211,43 @@ type Slim struct {
 	XXX_sizecache        int32      `json:"-"`
 }
 
-func (m *Slim) Reset()         { *m = Slim{} }
-func (m *Slim) String() string { return proto.CompactTextString(m) }
-func (*Slim) ProtoMessage()    {}
-func (*Slim) Descriptor() ([]byte, []int) {
-	return fileDescriptor_slim_a15a3a1219580880, []int{2}
-}
-func (m *Slim) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Slim.Unmarshal(m, b)
-}
+func (m *Slim) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Slim) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Slim) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Slim) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Slim) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Slim) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Slim.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Slim) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Slim.Merge(dst, src)
-}
-func (m *Slim) XXX_Size() int {
-	return xxx_messageInfo_Slim.Size(m)
-}
-func (m *Slim) XXX_DiscardUnknown() {
-	xxx_messageInfo_Slim.DiscardUnknown(m)
-}
+
+func (dst *Slim) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Slim) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Slim) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Slim proto.InternalMessageInfo
 
-func (m *Slim) GetBigInnerCnt() int32 {
-	if m != nil {
-		return m.BigInnerCnt
-	}
-	return 0
-}
+func (m *Slim) GetBigInnerCnt() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Slim) GetShortSize() int32 {
-	if m != nil {
-		return m.ShortSize
-	}
-	return 0
-}
+func (m *Slim) GetShortSize() int32 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Slim) GetNodeTypeBM() *Bitmap {
-	if m != nil {
-		return m.NodeTypeBM
-	}
-	return nil
-}
+func (m *Slim) GetNodeTypeBM() *Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (m *Slim) GetInners() *Bitmap {
-	if m != nil {
-		return m.Inners
-	}
-	return nil
-}
+func (m *Slim) GetInners() *Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (m *Slim) GetShortBM() *Bitmap {
-	if m != nil {
-		return m.ShortBM
-	}
-	return nil
-}
+func (m *Slim) GetShortBM() *Bitmap { _ = "STUB: not implemented"; return nil }
 
-func (m *Slim) GetShortTable() []uint32 {
-	if m != nil {
-		return m.ShortTable
-	}
-	return nil
-}
+func (m *Slim) GetShortTable() []uint32 { _ = "STUB: not implemented"; return nil }
 
-func (m *Slim) GetInnerPrefixes() *VLenArray {
-	if m != nil {
-		return m.InnerPrefixes
-	}
-	return nil
-}
+func (m *Slim) GetInnerPrefixes() *VLenArray { _ = "STUB: not implemented"; return nil }
 
-func (m *Slim) GetLeafPrefixes() *VLenArray {
-	if m != nil {
-		return m.LeafPrefixes
-	}
-	return nil
-}
+func (m *Slim) GetLeafPrefixes() *VLenArray { _ = "STUB: not implemented"; return nil }
 
-func (m *Slim) GetLeaves() *VLenArray {
-	if m != nil {
-		return m.Leaves
-	}
-	return nil
-}
+func (m *Slim) GetLeaves() *VLenArray { _ = "STUB: not implemented"; return nil }
 
 func init() {
 	proto.RegisterType((*Bitmap)(nil), "Bitmap")

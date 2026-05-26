@@ -41,69 +41,34 @@ type Encoder interface {
 
 // EncoderOf returns a `Encoder` implementation for type of `e`
 func EncoderOf(e interface{}) (Encoder, error) {
-	k := reflect.ValueOf(e).Kind()
-	return EncoderByKind(k)
+	_ = "STUB: not implemented"
+	return *new(Encoder), nil
 }
 
 // GetSliceEltEncoder creates a `Encoder` for type of element in slice `s`
 func GetSliceEltEncoder(s interface{}) (Encoder, error) {
-	sl := reflect.ValueOf(s)
-	if sl.Kind() != reflect.Slice {
-		return nil, ErrNotSlice
-	}
-
-	eltKind := reflect.TypeOf(s).Elem().Kind()
-
-	return EncoderByKind(eltKind)
+	_ = "STUB: not implemented"
+	return *new(Encoder), nil
 }
 
 func EncoderByKind(k reflect.Kind) (Encoder, error) {
-	var m Encoder
-	switch k {
-	case reflect.Uint16:
-		m = U16{}
-	case reflect.Uint32:
-		m = U32{}
-	case reflect.Uint64:
-		m = U64{}
-	default:
-		return nil, ErrUnknownEltType
-	}
-
-	return m, nil
+	_ = "STUB: not implemented"
+	return *new(Encoder), nil
 }
 
 // String16 converts uint16 to slice of 2 bytes and back.
 type String16 struct{}
 
 // Encode converts uint16 to slice of 2 bytes.
-func (s String16) Encode(d interface{}) []byte {
-	ss := d.(string)
-	l := len(ss)
-	rst := make([]byte, 2, 2+l)
-	rst[0] = byte(l >> 8)
-	rst[1] = byte(l)
-	return append(rst, []byte(ss)...)
-}
+func (s String16) Encode(d interface{}) []byte { _ = "STUB: not implemented"; return nil }
 
 // Decode converts slice of 2 bytes to uint16.
 // It returns number bytes consumed and an uint16.
-func (s String16) Decode(b []byte) (int, interface{}) {
-	l := int(b[0])<<8 + int(b[1])
-	ss := string(b[2 : 2+l])
-	return 2 + l, ss
-}
+func (s String16) Decode(b []byte) (int, interface{}) { _ = "STUB: not implemented"; return 0, nil }
 
 // GetSize returns number of byte required to encode a string.
 // It is len(str) + 2;
-func (s String16) GetSize(d interface{}) int {
-	ss := d.(string)
-	l := len(ss)
-	return 2 + l
-}
+func (s String16) GetSize(d interface{}) int { _ = "STUB: not implemented"; return 0 }
 
 // GetEncodedSize returned size of encoded data.
-func (s String16) GetEncodedSize(b []byte) int {
-	l := int(b[0])<<8 + int(b[1])
-	return 2 + l
-}
+func (s String16) GetEncodedSize(b []byte) int { _ = "STUB: not implemented"; return 0 }

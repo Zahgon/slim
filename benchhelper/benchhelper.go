@@ -3,155 +3,42 @@
 package benchhelper
 
 import (
-	"math/rand"
 	"os"
-	"runtime"
-	"sort"
-	"time"
 
 	"github.com/openacid/tablewriter"
 )
 
 // Allocated returns the in-use heap in bytes.
-func Allocated() int64 {
-	for i := 0; i < 10; i++ {
-		runtime.GC()
-	}
+func Allocated() int64 { _ = "STUB: not implemented"; return 0 }
 
-	var stats runtime.MemStats
-	runtime.ReadMemStats(&stats)
-
-	return int64(stats.Alloc)
-}
-
-func NewBytesSlices(eltSize int, n int) [][]byte {
-	slices := make([][]byte, n)
-
-	for i := 0; i < n; i++ {
-		slices[i] = make([]byte, eltSize)
-	}
-
-	return slices
-}
+func NewBytesSlices(eltSize int, n int) [][]byte { _ = "STUB: not implemented"; return nil }
 
 func RandI32SliceBetween(min int32, max int32, factor float64) []int32 {
-	rnd := rand.New(rand.NewSource(time.Now().Unix()))
-
-	rst := make([]int32, 0)
-
-	for i := min; i < max; i++ {
-		if rnd.Float64() < factor {
-			rst = append(rst, i)
-		}
-	}
-
-	return rst
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func RandSortedStrings(cnt, leng int, from []byte) []string {
+func RandSortedStrings(cnt, leng int, from []byte) []string { _ = "STUB: not implemented"; return nil }
 
-	keys := make(map[string]bool, cnt)
+func RandByteSlices(cnt, leng int) [][]byte { _ = "STUB: not implemented"; return nil }
 
-	for i := 0; i < cnt; i++ {
-		k := RandString(leng, from)
-		if _, ok := keys[k]; ok {
-			i--
-		} else {
-			keys[k] = true
-		}
-	}
-
-	rsts := make([]string, cnt)
-	j := 0
-	for i := range keys {
-		rsts[j] = i
-		j++
-	}
-
-	sort.Strings(rsts)
-	return rsts
-}
-
-func RandByteSlices(cnt, leng int) [][]byte {
-	rsts := make([][]byte, cnt)
-
-	for i := int(0); i < cnt; i++ {
-		rsts[i] = RandBytes(leng, nil)
-	}
-
-	return rsts
-}
-
-func RandString(leng int, from []byte) string {
-	return string(RandBytes(leng, from))
-}
+func RandString(leng int, from []byte) string { _ = "STUB: not implemented"; return "" }
 
 var letters = []byte("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890")
 
-func RandBytes(leng int, from []byte) []byte {
+func RandBytes(leng int, from []byte) []byte { _ = "STUB: not implemented"; return nil }
 
-	if from == nil {
-		from = letters
-	}
-
-	b := make([]byte, leng)
-	for i := range b {
-		b[i] = from[rand.Intn(len(from))]
-	}
-	return b
-}
-
-func newFile(fn string) *os.File {
-	f, err := os.OpenFile(fn, os.O_RDWR|os.O_CREATE, 0644)
-	if err != nil {
-		panic(err)
-	}
-
-	err = f.Truncate(0)
-	if err != nil {
-		panic(err)
-	}
-	return f
-}
+func newFile(fn string) *os.File { _ = "STUB: not implemented"; return nil }
 
 func NewMDFileTable(fn string) (*os.File, *tablewriter.Table) {
-
-	f := newFile(fn)
-	tb := tablewriter.NewWriter(f)
-	tb.SetAutoFormatHeaders(false)
-	tb.SetBorders(tablewriter.Border{Left: true, Top: false, Right: true, Bottom: false})
-	tb.SetCenterSeparator("|")
-
-	return f, tb
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func NewDataFileTable(fn string) (*os.File, *tablewriter.Table) {
-
-	f := newFile(fn)
-	tb := tablewriter.NewWriter(f)
-	tb.SetAutoFormatHeaders(false)
-	tb.SetBorders(tablewriter.Border{Left: false, Top: false, Right: false, Bottom: false})
-	tb.SetCenterSeparator("")
-	tb.SetColumnSeparator("")
-	tb.SetHeaderLine(false)
-
-	return f, tb
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // WriteTableFiles write a .md file and a .data file
-func WriteTableFiles(name string, content interface{}) {
-	{
-		f, tb := NewMDFileTable(name + ".md")
-		defer f.Close()
-		tb.SetContent(content)
-		tb.Render()
-	}
-
-	{
-		f, tb := NewDataFileTable(name + ".data")
-		defer f.Close()
-		tb.SetContent(content)
-		tb.Render()
-	}
-
-}
+func WriteTableFiles(name string, content interface{}) { _ = "STUB: not implemented"; return }
